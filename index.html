@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Predicción mediante IA – Depósito</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <style>
+    .console-box {
+      font-family: monospace;
+      background-color: #1a1a1a;
+      padding: 1rem;
+      border-radius: 0.5rem;
+      box-shadow: 0 0 20px #00ff88;
+      color: #00ff88;
+      height: 250px;
+      overflow-y: auto;
+    }
+    .loading-screen {
+      font-family: monospace;
+      background: #000;
+      color: #00ff88;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      flex-direction: column;
+      z-index: 50;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+    }
+    .hidden-screen { display: none; }
+  </style>
+</head>
+<body class="bg-gray-900 text-white font-sans">
+  <div id="loading" class="loading-screen hidden-screen">
+    <p>Cargando... Por favor, espera mientras preparamos tu experiencia.</p>
+  </div>
+  <div id="mainContent" class="">
+    <header class="w-full bg-gray-800 p-4 flex justify-between items-center">
+      <h1 class="text-xl font-bold text-green-400">José Moncada AI Predicción 1xBet</h1>
+      <nav class="space-x-4">
+        <a href="#how" class="hover:text-green-400">Cómo funciona</a>
+        <a href="#games" class="hover:text-green-400">Juegos</a>
+        <a href="#start" class="hover:text-green-400">Comenzar</a>
+      </nav>
+    </header>
+
+    <section class="min-h-screen flex flex-col items-center justify-center px-4 text-center">
+      <h2 class="text-3xl md:text-5xl font-bold mb-6">
+        Gana dinero real con predicciones de juegos basadas en IA
+      </h2>
+      <div class="mb-4 text-lg font-semibold text-yellow-300">
+        👋 Bienvenido al servicio oficial de <span class="text-green-400">José Moncada</span>!
+      </div>
+      <p class="max-w-xl mb-8 text-gray-300">
+        ¡Únete a miles de usuarios que ya están ganando con nuestra IA en Aviator, Mines y Penalty!
+¡98 % de precisión, predicciones en tiempo real y retiros instantáneos!
+      </p>
+      <input id="userId" type="text" placeholder="Enter your 1xBet ID" class="bg-gray-700 text-white p-3 rounded-md mb-4">
+      <button id="connectButton" class="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-6 rounded-xl text-lg transition">Conectar cuenta</button>
+
+      <div id="connectionSuccess" class="hidden text-green-400 font-bold mt-6">
+        <p>ID Cuenta: <span id="accountIdDisplay">1234567890</span>¡Conexión establecida con éxito!</p>
+        <p>Estado: Activo | IA con 100 % de precisión | El algoritmo de análisis</p>
+        <button id="getSignalButton" class="bg-green-500 hover:bg-green-600 text-white font-semibold py-3 px-6 rounded-xl text-lg transition mt-4">Obtener señal</button>
+      </div>
+
+      <div id="errorBox" class="hidden bg-red-600 p-6 rounded-xl max-w-md mx-auto mt-6">
+        <h2 class="text-xl font-bold mb-2">⚠️Depósito no encontrado</h2>
+        <p class="mb-4">
+         Parece que tu saldo está vacío..  
+          Por favor, realice al menos un depósito. <strong>100 HNL</strong> para desbloquear el acceso a las señales y empezar a ganar.
+        </p>
+        <a href="https://reffpa.com/L?tag=d_6479939m_39497c_&site=6479939&ad=39497&r=registration" target="_blank" id="depositButton" class="inline-block bg-yellow-400 hover:bg-yellow-500 text-black font-bold py-2 px-4 rounded-lg transition">
+          Deposita ahora en 1xBet
+        </a>
+        <div class="mt-6 bg-red-800 text-white p-4 rounded-lg font-bold text-center">
+          <div class="mb-1 text-lg">Tu código de promoción: <span class="bg-black p-1 rounded text-green-400">HNR777</span></div>
+          <div>Asegúrate de registrarte <span class="underline">solo</span> con este código para activar todas las funciones!</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-gray-800 py-12 px-6 text-center">
+      <h3 class="text-2xl font-bold text-green-400 mb-6">El ganador de hoy(HNL)</h3>
+      <div class="grid md:grid-cols-2 gap-4 text-left max-w-4xl mx-auto text-sm text-green-300">
+        <p>👤 User: 1218473422 – 8,120 HNL</p>
+        <p>👤 User: 9912384741 – 15,400 HNL</p>
+        <p>👤 User: 3099234822 – 14,541 HNL</p>
+        <p>👤 User: 1187339121 – 21,412 HNL</p>
+        <p>👤 User: 4412900113 – 11,741 HNL</p>
+        <p>👤 User: 8283721091 – 27,927 HNL</p>
+        <p>👤 User: 7751937742 – 14,017 HNL</p>
+        <p>👤 User: 5554921811 – 28,474 HNL</p>
+        <p>👤 User: 1983238742 – 19,017 HNL</p>
+        <p>👤 User: 3377749301 – 18,792 HNL</p>
+      </div>
+    </section>
+
+    <section id="games" class="bg-gray-800 py-12 px-6 text-center">
+      <h3 class="text-2xl font-bold text-green-400 mb-6">Juegos compatibles</h3>
+      <div class="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+        <div class="bg-gray-700 p-6 rounded-xl shadow-lg">
+          <h4 class="text-xl font-bold mb-2">🎮 Aviator</h4>
+          <p class="text-gray-300">Predice cuándo retirar tus ganancias antes de que el avión se aleje. Nuestra inteligencia artificial detecta tendencias en tiempo real.</p>
+        </div>
+        <div class="bg-gray-700 p-6 rounded-xl shadow-lg">
+          <h4 class="text-xl font-bold mb-2">💣 Mines</h4>
+          <p class="text-gray-300">Evita las bombas, recoge tus ganancias. El sistema encuentra una ruta de bajo riesgo para maximizar los beneficios..</p>
+        </div>
+        <div class="bg-gray-700 p-6 rounded-xl shadow-lg">
+          <h4 class="text-xl font-bold mb-2">🥅 Penalty</h4>
+          <p class="text-gray-300">Sabe dónde disparar. Supera al portero con predicciones basadas en datos..</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="bg-gray-900 py-12 px-6 text-center">
+      <h3 class="text-2xl font-bold text-green-400 mb-6">Cómo funciona</h3>
+      <div class="max-w-3xl mx-auto space-y-4 text-gray-300">
+        <p>📡 Nuestra IA analiza datos en tiempo real y el historial de juego las 24 horas del día, los 7 días de la semana.</p>
+<p>💡 Identifica patrones que conducen a ganancias constantes.</p>
+<p>📲 Recibe señales fiables e instantáneas directamente en tu dispositivo.</p>
+      </div>
+    </section>
+
+    <section class="bg-black py-12 px-6 text-center">
+      <h3 class="text-xl font-bold text-green-400 mb-4">[ Console – Activity Log ]</h3>
+      <div class="console-box max-w-3xl mx-auto text-left" id="console">
+        <p>[INFO] Servicio de predicción activa ✅</p>
+      </div>
+    </section>
+
+    <footer class="text-center text-gray-500 text-sm py-6">
+      © 2026 AI Predictions. Sin afiliación con 1xBet. Por favor, juega de forma responsable.
+    </footer>
+  </div>
+
+  <script>
+    // Loading screen delay
+    setTimeout(() => {
+      document.getElementById("loading").classList.add("hidden-screen");
+      document.getElementById("mainContent").classList.remove("hidden-screen");
+    }, 3000);
+
+    // Connect account logic
+    document.getElementById("connectButton").addEventListener("click", () => {
+      const userId = document.getElementById("userId").value;
+      if (userId) {
+        document.getElementById("accountIdDisplay").innerText = userId;
+        document.getElementById("connectionSuccess").classList.remove("hidden");
+        document.getElementById("errorBox").classList.add("hidden");
+      }
+    });
+
+    // Show error box on signal request (as per original logic)
+    document.getElementById("getSignalButton").addEventListener("click", () => {
+      document.getElementById("errorBox").classList.remove("hidden");
+    });
+  </script>
+</body>
+</html>
